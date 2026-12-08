@@ -1,0 +1,2013 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>HandleVault · Pro Wheels</title>
+  <style>
+    :root {
+      --bg-page: #f4f6f9;
+      --bg-surface: #ffffff;
+      --bg-surface-alt: #eef2f6;
+      --bg-pill: #e2e8f0;
+      --accent: #0f766e;
+      --accent-hover: #115e59;
+      --accent-soft: #ccfbf1;
+      --accent-text: #ffffff;
+      --border-soft: #cbd5e1;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --pointer-color: #0f766e;
+      --tick-major: #0f766e;
+      --tick-minor: #94a3b8;
+      --shadow-card: 0 10px 26px -10px rgba(15, 23, 42, 0.08);
+      --shadow-wheel: 0 16px 36px -12px rgba(15, 23, 42, 0.14), inset 0 2px 8px rgba(255, 255, 255, 0.9);
+    }
+
+    [data-theme="slate_pro"] {
+      --bg-page: #f4f6f9;
+      --bg-surface: #ffffff;
+      --bg-surface-alt: #eef2f6;
+      --bg-pill: #e2e8f0;
+      --accent: #0f766e;
+      --accent-hover: #115e59;
+      --accent-soft: #ccfbf1;
+      --accent-text: #ffffff;
+      --border-soft: #cbd5e1;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --pointer-color: #0f766e;
+      --tick-major: #0f766e;
+      --tick-minor: #94a3b8;
+    }
+
+    [data-theme="navy_ops"] {
+      --bg-page: #f1f5f9;
+      --bg-surface: #ffffff;
+      --bg-surface-alt: #e2e8f0;
+      --bg-pill: #cbd5e1;
+      --accent: #1d4ed8;
+      --accent-hover: #1e40af;
+      --accent-soft: #dbeafe;
+      --accent-text: #ffffff;
+      --border-soft: #bfdbfe;
+      --text-main: #0f172a;
+      --text-muted: #334155;
+      --pointer-color: #1d4ed8;
+      --tick-major: #1d4ed8;
+      --tick-minor: #93c5fd;
+    }
+
+    [data-theme="amber_ledger"] {
+      --bg-page: #fafaf9;
+      --bg-surface: #ffffff;
+      --bg-surface-alt: #f5f5f4;
+      --bg-pill: #e7e5e4;
+      --accent: #b45309;
+      --accent-hover: #92400e;
+      --accent-soft: #fef3c7;
+      --accent-text: #ffffff;
+      --border-soft: #fde68a;
+      --text-main: #1c1917;
+      --text-muted: #57534e;
+      --pointer-color: #b45309;
+      --tick-major: #b45309;
+      --tick-minor: #fcd34d;
+    }
+
+    [data-theme="indigo_studio"] {
+      --bg-page: #f5f7ff;
+      --bg-surface: #ffffff;
+      --bg-surface-alt: #eef2ff;
+      --bg-pill: #e0e7ff;
+      --accent: #4338ca;
+      --accent-hover: #3730a3;
+      --accent-soft: #e0e7ff;
+      --accent-text: #ffffff;
+      --border-soft: #c7d2fe;
+      --text-main: #1e1b4b;
+      --text-muted: #4b5563;
+      --pointer-color: #4338ca;
+      --tick-major: #4338ca;
+      --tick-minor: #a5b4fc;
+    }
+
+    [data-theme="forest_field"] {
+      --bg-page: #f3f7f5;
+      --bg-surface: #ffffff;
+      --bg-surface-alt: #e6f0eb;
+      --bg-pill: #d1e5db;
+      --accent: #166534;
+      --accent-hover: #14532d;
+      --accent-soft: #dcfce7;
+      --accent-text: #ffffff;
+      --border-soft: #bbf7d0;
+      --text-main: #052e16;
+      --text-muted: #3f6212;
+      --pointer-color: #166534;
+      --tick-major: #166534;
+      --tick-minor: #86efac;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100vh;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.45;
+      overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 500px;
+      margin: 0 auto;
+      padding: 16px 14px 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .surface-card {
+      background-color: var(--bg-surface);
+      border: 1.5px solid var(--border-soft);
+      border-radius: 20px;
+      box-shadow: var(--shadow-card);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background-color: var(--accent-soft);
+      border: 1.5px solid var(--border-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 19px;
+      flex-shrink: 0;
+    }
+
+    .brand-title-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-main);
+    }
+
+    .brand-tag {
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background-color: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .brand-sub {
+      margin: 1px 0 0;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .sound-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background-color: var(--bg-surface);
+      border: 1.5px solid var(--border-soft);
+      color: var(--text-main);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 0.14s ease, background-color 0.2s ease;
+    }
+
+    .sound-btn:active {
+      transform: scale(0.95);
+    }
+
+    .theme-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 14px;
+    }
+
+    .theme-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .theme-dots {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .theme-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      cursor: pointer;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+    }
+
+    .theme-dot:hover {
+      transform: scale(1.12);
+    }
+
+    .theme-dot.active {
+      transform: scale(1.18);
+      box-shadow: 0 0 0 2px var(--bg-surface), 0 0 0 4px var(--accent);
+    }
+
+    .mode-nav {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      padding: 2px 0;
+    }
+
+    .mode-nav::-webkit-scrollbar {
+      display: none;
+    }
+
+    .mode-tabs-list {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      width: max-content;
+      padding: 2px;
+    }
+
+    .mode-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: 999px;
+      background-color: var(--bg-surface);
+      border: 1.5px solid var(--border-soft);
+      color: var(--text-main);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.14s ease;
+    }
+
+    .mode-tab:active {
+      transform: scale(0.96);
+    }
+
+    .mode-tab.active {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-text);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.14);
+    }
+
+    .wheel-card {
+      padding: 18px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .mode-header {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .mode-header-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .mode-heading {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mode-desc {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .sub-options {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px;
+      border-radius: 14px;
+      background-color: var(--bg-page);
+      border: 1.5px solid var(--border-soft);
+      flex-wrap: wrap;
+    }
+
+    .sub-opt-btn {
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .sub-opt-btn.active {
+      background-color: var(--accent);
+      color: var(--accent-text);
+    }
+
+    .category-picker {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 10px;
+      border-radius: 14px;
+      background-color: var(--bg-page);
+      border: 1.5px solid var(--border-soft);
+    }
+
+    .category-row, .items-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .category-label {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--text-muted);
+      margin-right: 2px;
+    }
+
+    .wheel-wrapper {
+      position: relative;
+      width: min(82vw, 318px);
+      height: min(82vw, 318px);
+      margin: 6px auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .wheel-pointer {
+      position: absolute;
+      top: -13px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 25;
+      pointer-events: none;
+      filter: drop-shadow(0 4px 6px rgba(15, 23, 42, 0.16));
+      transition: transform 0.12s ease;
+    }
+
+    .wheel-pointer.nudge {
+      transform: translateX(-50%) scale(1.16) rotate(-4deg);
+    }
+
+    .wheel-disc {
+      width: 100%;
+      height: 100%;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 28%, var(--bg-surface), var(--bg-surface-alt));
+      border: 3px solid var(--border-soft);
+      box-shadow: var(--shadow-wheel);
+      position: relative;
+      cursor: grab;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      will-change: transform;
+    }
+
+    .wheel-disc:active {
+      cursor: grabbing;
+    }
+
+    .wheel-disc.snapping {
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .wheel-inner-ring {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 68%;
+      height: 68%;
+      transform: translate(-50%, -50%);
+      border-radius: 999px;
+      background: radial-gradient(circle at 35% 30%, var(--bg-surface), var(--bg-pill));
+      border: 2px solid var(--border-soft);
+      box-shadow: inset 0 2px 6px rgba(15, 23, 42, 0.06);
+      z-index: 12;
+      pointer-events: none;
+    }
+
+    .wheel-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      pointer-events: none;
+    }
+
+    .wheel-hub {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 98px;
+      height: 98px;
+      border-radius: 999px;
+      background-color: var(--bg-surface);
+      border: 3px solid var(--accent);
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.1), inset 0 2px 5px rgba(255, 255, 255, 0.9);
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 4px;
+      transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.16s ease;
+    }
+
+    .wheel-hub:active {
+      transform: translate(-50%, -50%) scale(0.93);
+    }
+
+    .wheel-hub.bouncing {
+      animation: hubBounce 0.36s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes hubBounce {
+      0% { transform: translate(-50%, -50%) scale(1) rotate(0deg); }
+      35% { transform: translate(-50%, -50%) scale(1.13) rotate(-6deg); }
+      70% { transform: translate(-50%, -50%) scale(0.96) rotate(4deg); }
+      100% { transform: translate(-50%, -50%) scale(1) rotate(0deg); }
+    }
+
+    .hub-emoji {
+      font-size: 18px;
+      line-height: 1.1;
+    }
+
+    .hub-readout {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--text-main);
+      text-align: center;
+      margin-top: 2px;
+      line-height: 1.15;
+    }
+
+    .hub-exact-date {
+      font-size: 9.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-align: center;
+      line-height: 1.1;
+      margin-top: 1px;
+    }
+
+    .hub-hint {
+      font-size: 8.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      margin-top: 2px;
+    }
+
+    .controls-box {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .step-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .step-btn {
+      padding: 9px 12px;
+      border-radius: 14px;
+      background-color: var(--accent-soft);
+      border: 1.5px solid var(--border-soft);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.14s ease, background-color 0.2s ease;
+    }
+
+    .step-btn:hover {
+      background-color: var(--bg-pill);
+    }
+
+    .step-btn:active {
+      transform: scale(0.95);
+    }
+
+    .anchor-input {
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      border: 1.5px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 8px 10px;
+      font-size: 13px;
+      font-weight: 700;
+      font-family: inherit;
+      outline: none;
+      max-width: 165px;
+      transition: border-color 0.2s ease, background-color 0.25s ease;
+    }
+
+    .anchor-input:focus {
+      border-color: var(--accent);
+    }
+
+    .helper-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 0 4px;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .reset-btn {
+      background: none;
+      border: none;
+      padding: 2px 4px;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      cursor: pointer;
+    }
+
+    .milestones-section {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .section-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 0 4px;
+      flex-wrap: wrap;
+    }
+
+    .section-label {
+      margin: 0;
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    .anchor-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background-color: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .milestones-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 440px) {
+      .milestones-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .milestone-card {
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      animation: cardFadeIn 0.22s ease-out;
+    }
+
+    @keyframes cardFadeIn {
+      from { opacity: 0.65; transform: translateY(3px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .milestone-top {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .milestone-value {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text-main);
+      letter-spacing: -0.01em;
+    }
+
+    .milestone-exact {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .milestone-note {
+      margin: 0;
+      font-size: 11px;
+      color: var(--text-muted);
+      line-height: 1.38;
+    }
+
+    .pro-note-box {
+      padding: 12px 14px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .pro-note-box p {
+      margin: 0;
+    }
+
+    .footer-area {
+      margin-top: 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 8px;
+    }
+
+    .kofi-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 16px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-main);
+      text-decoration: none;
+      transition: transform 0.16s ease, border-color 0.2s ease;
+    }
+
+    .kofi-link:hover {
+      transform: translateY(-1px);
+      border-color: var(--accent);
+    }
+
+    .footer-meta {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .footer-meta strong {
+      color: var(--text-main);
+    }
+  </style>
+</head>
+<body data-theme="slate_pro">
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="brand-group">
+        <div class="brand-badge" aria-hidden="true">⚙️</div>
+        <div>
+          <div class="brand-title-row">
+            <h1 class="brand-title">Pro Wheels</h1>
+            <span class="brand-tag">HandleVault · #15</span>
+          </div>
+          <p class="brand-sub">Double-wheel pacing, buffers &amp; workflow checkpoints</p>
+        </div>
+      </div>
+
+      <button type="button" id="soundToggleBtn" class="sound-btn" aria-pressed="true" aria-label="Toggle dial tick sound">
+        <span id="soundIcon">🔊</span>
+        <span id="soundText">Soft Tick</span>
+      </button>
+    </header>
+
+    <section class="surface-card theme-strip" aria-label="Professional palette themes">
+      <span class="theme-label">Surface Tone</span>
+      <div id="themeDots" class="theme-dots"></div>
+    </section>
+
+    <nav class="mode-nav" aria-label="10 Pro Wheels">
+      <div id="modeTabs" class="mode-tabs-list"></div>
+    </nav>
+
+    <main class="surface-card wheel-card">
+      <div class="mode-header">
+        <div class="mode-header-top">
+          <div>
+            <h2 id="modeTitle" class="mode-heading">
+              <span id="modeTitleIcon">📦</span>
+              <span id="modeTitleText">Stock &amp; FIFO</span>
+            </h2>
+            <p id="modeDesc" class="mode-desc">Turn the dial to your stock receive / restock date</p>
+          </div>
+          <div id="subOptionsBox" class="sub-options" style="display: none;"></div>
+        </div>
+        <div id="categoryPickerBox" class="category-picker" style="display: none;"></div>
+      </div>
+
+      <div class="wheel-wrapper">
+        <div id="wheelPointer" class="wheel-pointer" aria-hidden="true">
+          <svg width="28" height="30" viewBox="0 0 28 30" fill="none">
+            <path d="M14 28L3.5 9C2.2 6.5 4.2 3 7.3 3H20.7C23.8 3 25.8 6.5 24.5 9L14 28Z" fill="var(--pointer-color)" stroke="#ffffff" stroke-width="2.4" />
+            <circle cx="14" cy="9.5" r="2.8" fill="#ffffff" fill-opacity="0.9" />
+          </svg>
+        </div>
+
+        <!-- Outer Rotating Workflow Dial -->
+        <div id="wheelDisc" class="wheel-disc snapping" role="slider" tabindex="0" aria-label="Spin workflow pacing dial">
+          <svg id="wheelSvg" class="wheel-svg" viewBox="0 0 320 320">
+            <circle cx="160" cy="160" r="134" fill="none" stroke="var(--border-soft)" stroke-width="1.2" stroke-dasharray="4 4" />
+            <circle cx="160" cy="160" r="106" fill="none" stroke="var(--border-soft)" stroke-width="1" opacity="0.75" />
+            <g id="wheelMarks"></g>
+          </svg>
+        </div>
+
+        <!-- Inner Checkpoint Date / Time Ring -->
+        <div id="wheelInnerRing" class="wheel-inner-ring" aria-hidden="true">
+          <svg id="innerRingSvg" class="wheel-svg" viewBox="0 0 220 220">
+            <circle cx="110" cy="110" r="96" fill="none" stroke="var(--accent)" stroke-width="1.2" stroke-dasharray="2 5" opacity="0.55" />
+            <g id="innerRingMarks"></g>
+          </svg>
+        </div>
+
+        <!-- Center Hub -->
+        <button type="button" id="wheelHubBtn" class="wheel-hub" title="Tap center hub to step +1" aria-label="Step dial forward by one increment">
+          <span id="hubEmoji" class="hub-emoji">📦</span>
+          <span id="hubReadout" class="hub-readout">Dec 8</span>
+          <span id="hubExactDate" class="hub-exact-date">2026-12-08</span>
+          <span class="hub-hint">Tap +1</span>
+        </button>
+      </div>
+
+      <div class="controls-box">
+        <div class="step-row">
+          <button type="button" id="prevStepBtn" class="step-btn">◀ <span id="prevStepLabel">-1 Day</span></button>
+          <input type="date" id="dateInput" class="anchor-input" aria-label="Anchor date" />
+          <input type="time" id="timeInput" class="anchor-input" style="display: none;" aria-label="Anchor time" />
+          <button type="button" id="nextStepBtn" class="step-btn"><span id="nextStepLabel">+1 Day</span> ▶</button>
+        </div>
+        <div class="helper-row">
+          <span>Double-wheel: outer stage dial + inner checkpoint dates</span>
+          <button type="button" id="resetAnchorBtn" class="reset-btn">Reset Anchor</button>
+        </div>
+      </div>
+    </main>
+
+    <section class="milestones-section" aria-label="Workflow checkpoints">
+      <div class="section-header-row">
+        <h3 class="section-label">Checkpoint Schedule</h3>
+        <span id="anchorBadge" class="anchor-pill">Anchor: Dec 8 · 2026-12-08</span>
+      </div>
+
+      <div id="milestonesGrid" class="milestones-grid"></div>
+
+      <div class="surface-card pro-note-box">
+        <span id="tipEmoji" style="font-size: 16px; line-height: 1.2;" aria-hidden="true">📌</span>
+        <p id="tipText">Set clear buffer checkpoints early so handoffs and deadlines stay calm.</p>
+      </div>
+    </section>
+
+    <footer class="footer-area">
+      <a href="https://ko-fi.com/handlevaultofficial" target="_blank" rel="noopener noreferrer" class="surface-card kofi-link">
+        <span aria-hidden="true">☕</span>
+        <span>Pro utility · Helpful workflow? Leave a <strong>$1 Ko-fi tip</strong></span>
+      </a>
+      <div class="footer-meta">
+        <strong>HandleVault · pro-wheels (#15)</strong> · Local-first (localStorage)
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      function pad2(n) {
+        return String(n).padStart(2, '0');
+      }
+
+      function todayISO() {
+        const now = new Date();
+        return `${now.getFullYear()}-${pad2(now.getMonth() + 1)}-${pad2(now.getDate())}`;
+      }
+
+      function nowTimeHHMM() {
+        const now = new Date();
+        return `${pad2(now.getHours())}:${pad2(now.getMinutes())}`;
+      }
+
+      function parseISODate(isoStr) {
+        const parts = (isoStr || '').split('-').map(Number);
+        if (parts.length === 3 && !parts.some(Number.isNaN)) {
+          return new Date(parts[0], parts[1] - 1, parts[2], 12, 0, 0, 0);
+        }
+        const fallback = new Date();
+        return new Date(fallback.getFullYear(), fallback.getMonth(), fallback.getDate(), 12, 0, 0, 0);
+      }
+
+      function toISODate(dateObj) {
+        return `${dateObj.getFullYear()}-${pad2(dateObj.getMonth() + 1)}-${pad2(dateObj.getDate())}`;
+      }
+
+      function addDays(dateObj, days) {
+        const copy = new Date(dateObj.getTime());
+        copy.setDate(copy.getDate() + days);
+        return copy;
+      }
+
+      function addDaysISO(isoStr, days) {
+        return toISODate(addDays(parseISODate(isoStr), days));
+      }
+
+      function formatShortDate(dateObj) {
+        const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+        return `${months[dateObj.getMonth()]} ${dateObj.getDate()}`;
+      }
+
+      function formatExactDate(dateObj) {
+        const weekdays = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+        const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+        return `${weekdays[dateObj.getDay()]}, ${months[dateObj.getMonth()]} ${dateObj.getDate()}, ${dateObj.getFullYear()}`;
+      }
+
+      function formatRange(startObj, endObj) {
+        return `${formatShortDate(startObj)} – ${formatShortDate(endObj)}`;
+      }
+
+      function formatExactRange(startObj, endObj) {
+        return `${toISODate(startObj)} to ${toISODate(endObj)}`;
+      }
+
+      function timeToMinutes(hhmm) {
+        const parts = (hhmm || '09:00').split(':').map(Number);
+        const h = Number.isNaN(parts[0]) ? 9 : parts[0];
+        const m = Number.isNaN(parts[1]) ? 0 : parts[1];
+        return ((h * 60 + m) % 1440 + 1440) % 1440;
+      }
+
+      function minutesToHHMM(totalMins) {
+        const wrapped = ((Math.round(totalMins) % 1440) + 1440) % 1440;
+        const h = Math.floor(wrapped / 60);
+        const m = wrapped % 60;
+        return `${pad2(h)}:${pad2(m)}`;
+      }
+
+      function minutesToTime12(totalMins) {
+        const wrapped = ((Math.round(totalMins) % 1440) + 1440) % 1440;
+        const h24 = Math.floor(wrapped / 60);
+        const m = wrapped % 60;
+        const period = h24 >= 12 ? 'PM' : 'AM';
+        const h12 = h24 % 12 === 0 ? 12 : h24 % 12;
+        return `${h12}:${pad2(m)} ${period}`;
+      }
+
+      const THEMES = [
+        { id: 'slate_pro', name: 'Slate Teal', fill: '#f4f6f9', stroke: '#0f766e' },
+        { id: 'navy_ops', name: 'Navy Ops', fill: '#f1f5f9', stroke: '#1d4ed8' },
+        { id: 'amber_ledger', name: 'Amber Ledger', fill: '#fafaf9', stroke: '#b45309' },
+        { id: 'indigo_studio', name: 'Indigo Studio', fill: '#f5f7ff', stroke: '#4338ca' },
+        { id: 'forest_field', name: 'Forest Field', fill: '#f3f7f5', stroke: '#166534' }
+      ];
+
+      const STOCK_CATEGORIES = [
+        {
+          id: 'perishables',
+          label: '🥬 Perishables',
+          items: [
+            {
+              id: 'fresh_produce',
+              label: '🥬 Produce / Kitchen',
+              days: [1, 3, 7, 10],
+              tip: 'Rotate oldest deliveries to the front (FIFO) and audit cold storage mid-cycle.',
+              stages: [
+                { icon: '📥', title: 'FIFO Fronting', note: 'Place newest stock behind existing inventory' },
+                { icon: '🔍', title: 'Condition Audit', note: 'Check moisture, packaging, and temperature' },
+                { icon: '⚡', title: 'Use-Soon Priority', note: 'Prioritize in active prep or daily menu' },
+                { icon: '🛑', title: 'Cut-Off Check', note: 'Final disposition or batch closeout' }
+              ]
+            },
+            {
+              id: 'dry_supplies',
+              label: '📦 Dry / Pantry Stock',
+              days: [7, 14, 21, 30],
+              tip: 'Keep dry goods off the floor with clear batch tags for quick stock counts.',
+              stages: [
+                { icon: '🏷️', title: 'Batch Logged', note: 'Record receive date and shelf window' },
+                { icon: '📊', title: 'Mid-Cycle Count', note: 'Verify burn rate against demand' },
+                { icon: '🛒', title: 'Reorder Trigger', note: 'Prepare restock request before low-stock' },
+                { icon: '✅', title: 'Cycle Close', note: 'Reconcile usage and shelf rotation' }
+              ]
+            }
+          ]
+        },
+        {
+          id: 'assets',
+          label: '🛠️ Equipment & Supplies',
+          items: [
+            {
+              id: 'consumables',
+              label: '🧰 Shop Consumables',
+              days: [5, 12, 20, 28],
+              tip: 'Set reorder triggers ahead of lead time so critical supplies never stall work.',
+              stages: [
+                { icon: '📦', title: 'Stocked & Ready', note: 'Verify count and primary station placement' },
+                { icon: '📉', title: 'Usage Check', note: 'Track consumption velocity' },
+                { icon: '📝', title: 'Purchase Order', note: 'Issue restock order with supplier' },
+                { icon: '🔄', title: 'Replenish & Log', note: 'Receive new lot and archive prior batch' }
+              ]
+            }
+          ]
+        }
+      ];
+
+      const RENEWAL_CATEGORIES = [
+        {
+          id: 'digital_biz',
+          label: '🌐 Domains & Ops',
+          items: [
+            {
+              id: 'domain_hosting',
+              label: '🌐 Domain / SaaS',
+              days: [-30, -14, -5, 0],
+              tip: 'Lock renewals days ahead of expiry so DNS, SSL, and team seats stay uninterrupted.',
+              stages: [
+                { icon: '🔔', title: '30d Early Notice', note: 'Flag upcoming renewal and confirm need' },
+                { icon: '💳', title: '14d Budget & Card', note: 'Verify payment method and billing tier' },
+                { icon: '⚡', title: '5d Final Action', note: 'Complete renewal and save invoice' },
+                { icon: '🛡️', title: 'Expiry / Active Check', note: 'Confirm renewed term and receipt' }
+              ]
+            },
+            {
+              id: 'permits_insurance',
+              label: '📄 Permits / Policy',
+              days: [-45, -21, -7, 0],
+              tip: 'Keep compliance documents and policy endorsements renewed with a clear buffer.',
+              stages: [
+                { icon: '📋', title: '45d Compliance Prep', note: 'Gather required docs and checklists' },
+                { icon: '🔎', title: '21d Quote / Review', note: 'Compare terms or schedule inspection' },
+                { icon: '✍️', title: '7d Filing / Payment', note: 'Submit renewal application and fees' },
+                { icon: '📁', title: 'Active Record', note: 'File updated certificate or policy' }
+              ]
+            }
+          ]
+        }
+      ];
+
+      function findStockItem(itemId) {
+        for (const cat of STOCK_CATEGORIES) {
+          const found = cat.items.find((it) => it.id === itemId);
+          if (found) return { category: cat, item: found };
+        }
+        return { category: STOCK_CATEGORIES[0], item: STOCK_CATEGORIES[0].items[0] };
+      }
+
+      function findRenewalItem(itemId) {
+        for (const cat of RENEWAL_CATEGORIES) {
+          const found = cat.items.find((it) => it.id === itemId);
+          if (found) return { category: cat, item: found };
+        }
+        return { category: RENEWAL_CATEGORIES[0], item: RENEWAL_CATEGORIES[0].items[0] };
+      }
+
+      const DEGREES_PER_STEP = 15;
+
+      const MODES = [
+        {
+          id: 'stock_fifo',
+          tabLabel: '01 Stock & FIFO',
+          emoji: '📦',
+          title: 'Stock & FIFO Freshness',
+          desc: 'Turn the dial to your Stock Receive / Restock Date',
+          inputType: 'date',
+          stepLabel: '1 Day',
+          resetText: 'Received Today',
+          dialLabels: ['RECV', 'FIFO', 'AUDIT', 'SOON', 'CUTOFF', 'CYCLE'],
+          subOptions: null,
+          defaultSub: 'fresh_produce',
+          getDefaultAnchor: () => todayISO(),
+          getTip: (sub) => findStockItem(sub).item.tip,
+          computeMilestones: (anchor, sub) => {
+            const base = parseISODate(anchor);
+            const { item } = findStockItem(sub);
+            return item.days.map((dCount, idx) => {
+              const st = item.stages[idx];
+              const target = addDays(base, dCount);
+              return {
+                icon: st.icon,
+                title: st.title,
+                value: formatShortDate(target),
+                exact: formatExactDate(target),
+                note: `Day +${dCount} · ${st.note}`
+              };
+            });
+          }
+        },
+        {
+          id: 'bill_cadence',
+          tabLabel: '02 Bill Cadence',
+          emoji: '🧾',
+          title: 'Bill & Subscription Cadence',
+          desc: 'Turn the dial to your Bill Due Date (paces backward)',
+          inputType: 'date',
+          stepLabel: '1 Day',
+          resetText: 'Due +15d',
+          dialLabels: ['DUE', 'PAY', 'CHECK', 'FUND', 'BUFFER', 'SETTLE'],
+          subOptions: [
+            { id: '15', label: '15d Cycle' },
+            { id: '30', label: '30d Cycle' }
+          ],
+          defaultSub: '30',
+          getDefaultAnchor: () => addDaysISO(todayISO(), 15),
+          getTip: () => 'Separating fund set-aside, pre-due check, and payment window prevents cash crunch.',
+          computeMilestones: (anchor, sub) => {
+            const due = parseISODate(anchor);
+            const span = sub === '15' ? 15 : 30;
+            const fundOffset = -span;
+            const checkOffset = -Math.max(3, Math.round(span * 0.35));
+            const payOffset = -Math.max(1, Math.round(span * 0.1));
+            return [
+              { icon: '🏦', title: 'Set-Aside Funds', value: formatShortDate(addDays(due, fundOffset)), exact: formatExactDate(addDays(due, fundOffset)), note: `${fundOffset}d from due · Allocate budget early` },
+              { icon: '🧾', title: 'Pre-Due Statement Check', value: formatShortDate(addDays(due, checkOffset)), exact: formatExactDate(addDays(due, checkOffset)), note: `${checkOffset}d from due · Verify billing & balance` },
+              { icon: '💳', title: 'Payment Window', value: formatShortDate(addDays(due, payOffset)), exact: formatExactDate(addDays(due, payOffset)), note: `${payOffset}d from due · Execute payment ahead` },
+              { icon: '✅', title: 'Post-Pay Buffer', value: formatShortDate(addDays(due, 2)), exact: formatExactDate(addDays(due, 2)), note: '+2d after due · Confirm receipt & clearance' }
+            ];
+          }
+        },
+        {
+          id: 'travel_buffer',
+          tabLabel: '03 Travel Buffer',
+          emoji: '🧭',
+          title: 'Travel & Commute Buffer',
+          desc: 'Turn the dial to your Target Arrival / Meeting Time',
+          inputType: 'time',
+          stepLabel: '15m',
+          resetText: 'Set 09:00 AM',
+          dialLabels: ['ARRIVE', 'BUFFER', 'DEPART', 'WRAP', 'PACK', 'READY'],
+          subOptions: [
+            { id: 'local', label: '🚗 Local Commute' },
+            { id: 'transit', label: '✈️ Flight / Trip' }
+          ],
+          defaultSub: 'local',
+          getDefaultAnchor: () => '09:00',
+          getTip: (sub) => sub === 'transit'
+            ? 'For trips or flights, lock packing and departure early to absorb check-in or transit delays.'
+            : 'Building a visible delay buffer keeps you composed even when traffic shifts.',
+          computeMilestones: (anchor, sub) => {
+            const arrive = timeToMinutes(anchor);
+            const isTrip = sub === 'transit';
+            const bufferM = isTrip ? 60 : 20;
+            const departM = isTrip ? 150 : 50;
+            const wrapM = isTrip ? 180 : 70;
+            const packM = isTrip ? 240 : 90;
+            return [
+              { icon: '🧳', title: 'Prep & Pack', value: minutesToTime12(arrive - packM), exact: minutesToHHMM(arrive - packM), note: `-${packM}m before arrival · Stage gear & docs` },
+              { icon: '📌', title: 'Wrap-Up & Lock', value: minutesToTime12(arrive - wrapM), exact: minutesToHHMM(arrive - wrapM), note: `-${wrapM}m before arrival · Close current tasks` },
+              { icon: '🚪', title: 'Departure Time', value: minutesToTime12(arrive - departM), exact: minutesToHHMM(arrive - departM), note: `-${departM}m before arrival · Leave on schedule` },
+              { icon: '🛡️', title: 'Delay Buffer Cushion', value: minutesToTime12(arrive - bufferM), exact: minutesToHHMM(arrive - bufferM), note: `-${bufferM}m before arrival · Traffic & check-in margin` }
+            ];
+          }
+        },
+        {
+          id: 'habit_ramp',
+          tabLabel: '04 Ramp-Up',
+          emoji: '📈',
+          title: 'Habit / Ramp-Up Cadence',
+          desc: 'Turn the dial to your Ramp-Up Start Date',
+          inputType: 'date',
+          stepLabel: '1 Day',
+          resetText: 'Start Today',
+          dialLabels: ['START', 'MICRO', 'BASE', 'AUDIT', 'SCALE', 'PACE'],
+          subOptions: null,
+          getDefaultAnchor: () => todayISO(),
+          getTip: () => 'Ramp up gradually so new routines stick without early burnout.',
+          computeMilestones: (anchor) => {
+            const start = parseISODate(anchor);
+            return [
+              { icon: '🌱', title: 'Micro-Start Phase', value: formatRange(start, addDays(start, 6)), exact: formatExactRange(start, addDays(start, 6)), note: 'Days 1–7 · Low-friction starter reps' },
+              { icon: '🔁', title: 'Base Rhythm', value: formatRange(addDays(start, 7), addDays(start, 13)), exact: formatExactRange(addDays(start, 7), addDays(start, 13)), note: 'Days 8–14 · Lock in repeatable cadence' },
+              { icon: '⚖️', title: 'Consistency Audit', value: formatRange(addDays(start, 14), addDays(start, 20)), exact: formatExactRange(addDays(start, 14), addDays(start, 20)), note: 'Days 15–21 · Tune load & remove friction' },
+              { icon: '🚀', title: 'Full Target Pace', value: formatShortDate(addDays(start, 21)), exact: formatExactDate(addDays(start, 21)), note: 'Day 22+ · Sustainable full pace' }
+            ];
+          }
+        },
+        {
+          id: 'project_pacer',
+          tabLabel: '05 Project Pacer',
+          emoji: '🗓️',
+          title: 'Project & Event Reverse-Pacer',
+          desc: 'Turn the dial to your Launch / Event Date (paces backward)',
+          inputType: 'date',
+          stepLabel: '1 Day',
+          resetText: 'Launch +21d',
+          dialLabels: ['LAUNCH', 'DRYRUN', 'QA', 'BUILD', 'SCOPE', 'KICKOFF'],
+          subOptions: null,
+          getDefaultAnchor: () => addDaysISO(todayISO(), 21),
+          getTip: () => 'Locking scope and running a dry-run before launch prevents last-minute fire drills.',
+          computeMilestones: (anchor) => {
+            const launch = parseISODate(anchor);
+            return [
+              { icon: '🔒', title: 'Scope Lock', value: formatShortDate(addDays(launch, -21)), exact: formatExactDate(addDays(launch, -21)), note: '-21d · Freeze deliverables & owners' },
+              { icon: '🛠️', title: 'Core Build / Prep', value: formatShortDate(addDays(launch, -12)), exact: formatExactDate(addDays(launch, -12)), note: '-12d · Execute primary workstreams' },
+              { icon: '🧪', title: 'Review & QA', value: formatShortDate(addDays(launch, -5)), exact: formatExactDate(addDays(launch, -5)), note: '-5d · Test, proof & resolve gaps' },
+              { icon: '🎯', title: 'Final Dry-Run', value: formatShortDate(addDays(launch, -2)), exact: formatExactDate(addDays(launch, -2)), note: '-2d · Full rehearsal before go-live' }
+            ];
+          }
+        },
+        {
+          id: 'client_turnaround',
+          tabLabel: '06 Client Delivery',
+          emoji: '🤝',
+          title: 'Client & Deliverable Turnaround',
+          desc: 'Turn the dial to your Client Delivery Date (paces backward)',
+          inputType: 'date',
+          stepLabel: '1 Day',
+          resetText: 'Deliver +10d',
+          dialLabels: ['DELIVER', 'SIGNOFF', 'REVISE', 'DRAFT', 'BRIEF', 'ALIGN'],
+          subOptions: null,
+          getDefaultAnchor: () => addDaysISO(todayISO(), 10),
+          getTip: () => 'Clear brief alignment early keeps revision rounds focused and on schedule.',
+          computeMilestones: (anchor) => {
+            const due = parseISODate(anchor);
+            return [
+              { icon: '📋', title: 'Brief & Outline', value: formatShortDate(addDays(due, -10)), exact: formatExactDate(addDays(due, -10)), note: '-10d · Confirm specs, scope & format' },
+              { icon: '📄', title: 'First Draft', value: formatShortDate(addDays(due, -6)), exact: formatExactDate(addDays(due, -6)), note: '-6d · Share complete working draft' },
+              { icon: '✏️', title: 'Revision Round', value: formatShortDate(addDays(due, -2)), exact: formatExactDate(addDays(due, -2)), note: '-2d · Apply client feedback & polish' },
+              { icon: '📦', title: 'Final Sign-Off', value: formatShortDate(due), exact: formatExactDate(due), note: 'Delivery date · Final handoff & approval' }
+            ];
+          }
+        },
+        {
+          id: 'content_release',
+          tabLabel: '07 Release Cadence',
+          emoji: '📣',
+          title: 'Content / Release Cadence',
+          desc: 'Turn the dial to your Publish / Release Date (paces backward)',
+          inputType: 'date',
+          stepLabel: '1 Day',
+          resetText: 'Release +7d',
+          dialLabels: ['PUBLISH', 'REVIEW', 'QUEUE', 'EDIT', 'DRAFT', 'BRIEF'],
+          subOptions: null,
+          getDefaultAnchor: () => addDaysISO(todayISO(), 7),
+          getTip: () => 'Scheduling ahead gives room for link/asset checks and post-release review.',
+          computeMilestones: (anchor) => {
+            const pub = parseISODate(anchor);
+            return [
+              { icon: '✍️', title: 'Drafting', value: formatShortDate(addDays(pub, -7)), exact: formatExactDate(addDays(pub, -7)), note: '-7d · Draft core copy or asset' },
+              { icon: '🎨', title: 'Editing & Assets', value: formatShortDate(addDays(pub, -4)), exact: formatExactDate(addDays(pub, -4)), note: '-4d · Refine visuals, layout & QA' },
+              { icon: '⏱️', title: 'Scheduling', value: formatShortDate(addDays(pub, -1)), exact: formatExactDate(addDays(pub, -1)), note: '-1d · Queue release & metadata' },
+              { icon: '📊', title: 'Post-Publish Review', value: formatShortDate(addDays(pub, 2)), exact: formatExactDate(addDays(pub, 2)), note: '+2d · Audit live rollout & metrics' }
+            ];
+          }
+        },
+        {
+          id: 'maintenance_renewal',
+          tabLabel: '08 Renewals',
+          emoji: '🔁',
+          title: 'Maintenance & Renewal Wheel',
+          desc: 'Choose renewal type and turn the dial to Renewal / Expiry Date',
+          inputType: 'date',
+          stepLabel: '1 Day',
+          resetText: 'Renewal +30d',
+          dialLabels: ['RENEW', 'ACT', 'QUOTE', 'NOTICE', 'AUDIT', 'LOCK'],
+          subOptions: null,
+          defaultSub: 'domain_hosting',
+          getDefaultAnchor: () => addDaysISO(todayISO(), 30),
+          getTip: (sub) => findRenewalItem(sub).item.tip,
+          computeMilestones: (anchor, sub) => {
+            const expiry = parseISODate(anchor);
+            const { item } = findRenewalItem(sub);
+            return item.days.map((offset, idx) => {
+              const st = item.stages[idx];
+              const dt = addDays(expiry, offset);
+              return {
+                icon: st.icon,
+                title: st.title,
+                value: formatShortDate(dt),
+                exact: formatExactDate(dt),
+                note: st.note
+              };
+            });
+          }
+        },
+        {
+          id: 'sprint_block',
+          tabLabel: '09 Sprint Block',
+          emoji: '🎯',
+          title: 'Sprint / Deep-Work Block',
+          desc: 'Turn the dial to your Deep-Work Block Start Time',
+          inputType: 'time',
+          stepLabel: '15m',
+          resetText: 'Set Now',
+          dialLabels: ['SETUP', 'FOCUS', 'BREAK', 'LOG', 'NEXT', 'WRAP'],
+          subOptions: [
+            { id: '50', label: '50m Block' },
+            { id: '90', label: '90m Block' }
+          ],
+          defaultSub: '50',
+          getDefaultAnchor: () => '09:00',
+          getTip: (sub) => sub === '90'
+            ? 'For 90-minute deep blocks, take a real 15-minute reset away from your screen afterward.'
+            : 'Define one clear outcome before starting so your focus block has direction.',
+          computeMilestones: (anchor, sub) => {
+            const start = timeToMinutes(anchor);
+            const len = sub === '90' ? 90 : 50;
+            const focusStart = start + 5;
+            const breakStart = start + len;
+            const logTime = breakStart + 10;
+            return [
+              { icon: '🎯', title: 'Setup & 1 Outcome', value: minutesToTime12(start), exact: minutesToHHMM(start), note: '0m · Clear tabs & define single target' },
+              { icon: '⚡', title: 'Deep Focus Window', value: minutesToTime12(focusStart), exact: minutesToHHMM(focusStart), note: `+5m to +${len}m · Uninterrupted execution` },
+              { icon: '🧘', title: 'Reset Break', value: minutesToTime12(breakStart), exact: minutesToHHMM(breakStart), note: `+${len}m · Step away, hydrate & rest eyes` },
+              { icon: '📝', title: 'Debrief & Next Step', value: minutesToTime12(logTime), exact: minutesToHHMM(logTime), note: `+${len + 10}m · Log status & set next action` }
+            ];
+          }
+        },
+        {
+          id: 'invoice_followup',
+          tabLabel: '10 Invoices',
+          emoji: '💼',
+          title: 'Invoice & Collection Follow-Up',
+          desc: 'Turn the dial to your Invoice Issue Date',
+          inputType: 'date',
+          stepLabel: '1 Day',
+          resetText: 'Issued Today',
+          dialLabels: ['ISSUED', 'REMIND', 'DUE', 'FOLLOW', 'PAID', 'CLOSE'],
+          subOptions: [
+            { id: '15', label: 'Net 15' },
+            { id: '30', label: 'Net 30' }
+          ],
+          defaultSub: '15',
+          getDefaultAnchor: () => todayISO(),
+          getTip: () => 'Consistent, polite checkpoints keep collections smooth without awkward last-minute chasing.',
+          computeMilestones: (anchor, sub) => {
+            const issued = parseISODate(anchor);
+            const terms = sub === '30' ? 30 : 15;
+            const remindDay = Math.max(3, Math.round(terms * 0.5));
+            const overdueDay = terms + 3;
+            return [
+              { icon: '📤', title: 'Invoice Sent & Logged', value: formatShortDate(issued), exact: formatExactDate(issued), note: `Day 0 · Net ${terms} terms recorded` },
+              { icon: '✉️', title: 'Friendly Reminder', value: formatShortDate(addDays(issued, remindDay)), exact: formatExactDate(addDays(issued, remindDay)), note: `Day +${remindDay} · Polite mid-term check-in` },
+              { icon: '📅', title: 'Due-Date Check', value: formatShortDate(addDays(issued, terms)), exact: formatExactDate(addDays(issued, terms)), note: `Day +${terms} · Verify payment settlement` },
+              { icon: '🔔', title: 'Overdue Follow-Up', value: formatShortDate(addDays(issued, overdueDay)), exact: formatExactDate(addDays(issued, overdueDay)), note: `Day +${overdueDay} · Send structured follow-up` }
+            ];
+          }
+        }
+      ];
+
+      const STORAGE_KEY = 'handlevault_pro_wheels_15_v1';
+
+      function buildDefaultState() {
+        const modeMap = {};
+        for (const mode of MODES) {
+          modeMap[mode.id] = {
+            anchor: mode.getDefaultAnchor(),
+            stepIndex: 0,
+            rotation: 0,
+            subOption: mode.defaultSub || null
+          };
+        }
+        return {
+          activeMode: 'stock_fifo',
+          theme: 'slate_pro',
+          soundEnabled: true,
+          stockCategory: 'perishables',
+          renewalCategory: 'digital_biz',
+          modes: modeMap
+        };
+      }
+
+      function loadState() {
+        const defaults = buildDefaultState();
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return defaults;
+          const parsed = JSON.parse(raw);
+
+          const validStockCats = STOCK_CATEGORIES.map((c) => c.id);
+          const stockCategory = validStockCats.includes(parsed.stockCategory)
+            ? parsed.stockCategory
+            : defaults.stockCategory;
+
+          const validRenewalCats = RENEWAL_CATEGORIES.map((c) => c.id);
+          const renewalCategory = validRenewalCats.includes(parsed.renewalCategory)
+            ? parsed.renewalCategory
+            : defaults.renewalCategory;
+
+          const state = {
+            activeMode: MODES.some((m) => m.id === parsed.activeMode) ? parsed.activeMode : defaults.activeMode,
+            theme: THEMES.some((t) => t.id === parsed.theme) ? parsed.theme : defaults.theme,
+            soundEnabled: typeof parsed.soundEnabled === 'boolean' ? parsed.soundEnabled : true,
+            stockCategory,
+            renewalCategory,
+            modes: {}
+          };
+
+          const allStockIds = STOCK_CATEGORIES.flatMap((c) => c.items.map((i) => i.id));
+          const allRenewalIds = RENEWAL_CATEGORIES.flatMap((c) => c.items.map((i) => i.id));
+
+          for (const mode of MODES) {
+            const savedMode = parsed.modes && parsed.modes[mode.id] ? parsed.modes[mode.id] : {};
+            const anchor = typeof savedMode.anchor === 'string' && savedMode.anchor.length > 0
+              ? savedMode.anchor
+              : mode.getDefaultAnchor();
+            const stepIndex = typeof savedMode.stepIndex === 'number' && Number.isFinite(savedMode.stepIndex)
+              ? savedMode.stepIndex
+              : 0;
+            const rotation = typeof savedMode.rotation === 'number' && Number.isFinite(savedMode.rotation)
+              ? savedMode.rotation
+              : stepIndex * DEGREES_PER_STEP;
+
+            let subOption = null;
+            if (mode.id === 'stock_fifo') {
+              subOption = allStockIds.includes(savedMode.subOption) ? savedMode.subOption : mode.defaultSub;
+            } else if (mode.id === 'maintenance_renewal') {
+              subOption = allRenewalIds.includes(savedMode.subOption) ? savedMode.subOption : mode.defaultSub;
+            } else if (mode.subOptions) {
+              const validSubs = mode.subOptions.map((s) => s.id);
+              subOption = validSubs.includes(savedMode.subOption) ? savedMode.subOption : mode.defaultSub;
+            }
+
+            state.modes[mode.id] = { anchor, stepIndex, rotation, subOption };
+          }
+          return state;
+        } catch (_err) {
+          return defaults;
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+        } catch (_err) {}
+      }
+
+      let appState = loadState();
+      let audioCtx = null;
+
+      function playDialTick(accented) {
+        if (!appState.soundEnabled) return;
+        try {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (!AudioContextClass) return;
+          if (!audioCtx) {
+            audioCtx = new AudioContextClass();
+          }
+          if (audioCtx.state === 'suspended') {
+            audioCtx.resume().catch(() => {});
+          }
+
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+
+          osc.type = 'triangle';
+          const startFreq = accented ? 640 : 500;
+          const endFreq = accented ? 250 : 200;
+          osc.frequency.setValueAtTime(startFreq, now);
+          osc.frequency.exponentialRampToValueAtTime(endFreq, now + 0.03);
+
+          const peak = accented ? 0.05 : 0.032;
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.linearRampToValueAtTime(peak, now + 0.004);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.035);
+
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+
+          osc.start(now);
+          osc.stop(now + 0.04);
+        } catch (_err) {}
+      }
+
+      const soundToggleBtn = document.getElementById('soundToggleBtn');
+      const soundIcon = document.getElementById('soundIcon');
+      const soundText = document.getElementById('soundText');
+      const themeDotsEl = document.getElementById('themeDots');
+      const modeTabsEl = document.getElementById('modeTabs');
+      const modeTitleIcon = document.getElementById('modeTitleIcon');
+      const modeTitleText = document.getElementById('modeTitleText');
+      const modeDesc = document.getElementById('modeDesc');
+      const subOptionsBox = document.getElementById('subOptionsBox');
+      const categoryPickerBox = document.getElementById('categoryPickerBox');
+      const wheelPointer = document.getElementById('wheelPointer');
+      const wheelDisc = document.getElementById('wheelDisc');
+      const wheelMarks = document.getElementById('wheelMarks');
+      const innerRingMarks = document.getElementById('innerRingMarks');
+      const wheelHubBtn = document.getElementById('wheelHubBtn');
+      const hubEmoji = document.getElementById('hubEmoji');
+      const hubReadout = document.getElementById('hubReadout');
+      const hubExactDate = document.getElementById('hubExactDate');
+      const prevStepBtn = document.getElementById('prevStepBtn');
+      const prevStepLabel = document.getElementById('prevStepLabel');
+      const nextStepBtn = document.getElementById('nextStepBtn');
+      const nextStepLabel = document.getElementById('nextStepLabel');
+      const dateInput = document.getElementById('dateInput');
+      const timeInput = document.getElementById('timeInput');
+      const resetAnchorBtn = document.getElementById('resetAnchorBtn');
+      const anchorBadge = document.getElementById('anchorBadge');
+      const milestonesGrid = document.getElementById('milestonesGrid');
+      const tipEmoji = document.getElementById('tipEmoji');
+      const tipText = document.getElementById('tipText');
+
+      function getCurrentModeConfig() {
+        return MODES.find((m) => m.id === appState.activeMode) || MODES[0];
+      }
+
+      function getCurrentModeState() {
+        const mode = getCurrentModeConfig();
+        return appState.modes[mode.id];
+      }
+
+      function applyTheme(themeId) {
+        const valid = THEMES.some((t) => t.id === themeId) ? themeId : 'slate_pro';
+        appState.theme = valid;
+        document.body.setAttribute('data-theme', valid);
+        saveState();
+        renderThemeDots();
+      }
+
+      function renderThemeDots() {
+        themeDotsEl.innerHTML = '';
+        for (const theme of THEMES) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'theme-dot' + (appState.theme === theme.id ? ' active' : '');
+          btn.title = theme.name;
+          btn.setAttribute('aria-label', `${theme.name} theme`);
+          btn.style.backgroundColor = theme.fill;
+          btn.style.border = `2px solid ${theme.stroke}`;
+          btn.addEventListener('click', () => {
+            applyTheme(theme.id);
+            playDialTick(true);
+          });
+          themeDotsEl.appendChild(btn);
+        }
+      }
+
+      function renderSoundButton() {
+        soundToggleBtn.setAttribute('aria-pressed', String(appState.soundEnabled));
+        soundIcon.textContent = appState.soundEnabled ? '🔊' : '🔇';
+        soundText.textContent = appState.soundEnabled ? 'Soft Tick' : 'Muted';
+      }
+
+      function renderModeTabs() {
+        modeTabsEl.innerHTML = '';
+        for (const mode of MODES) {
+          const isActive = appState.activeMode === mode.id;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'mode-tab' + (isActive ? ' active' : '');
+          btn.innerHTML = `<span aria-hidden="true">${mode.emoji}</span><span>${mode.tabLabel}</span>`;
+          btn.addEventListener('click', () => {
+            if (appState.activeMode !== mode.id) {
+              appState.activeMode = mode.id;
+              saveState();
+              playDialTick(true);
+              renderAll();
+            }
+          });
+          modeTabsEl.appendChild(btn);
+        }
+      }
+
+      function renderGroupedPicker(categories, activeCatId, onSelectCat, mState) {
+        const activeCat = categories.find((c) => c.id === activeCatId) || categories[0];
+        onSelectCat(activeCat.id);
+
+        categoryPickerBox.style.display = 'flex';
+        categoryPickerBox.innerHTML = '';
+
+        const catRow = document.createElement('div');
+        catRow.className = 'category-row';
+
+        const catLabel = document.createElement('span');
+        catLabel.className = 'category-label';
+        catLabel.textContent = 'Group:';
+        catRow.appendChild(catLabel);
+
+        for (const cat of categories) {
+          const catBtn = document.createElement('button');
+          catBtn.type = 'button';
+          catBtn.className = 'sub-opt-btn' + (activeCat.id === cat.id ? ' active' : '');
+          catBtn.textContent = cat.label;
+          catBtn.addEventListener('click', () => {
+            onSelectCat(cat.id);
+            const belongs = cat.items.some((it) => it.id === mState.subOption);
+            if (!belongs && cat.items.length > 0) {
+              mState.subOption = cat.items[0].id;
+            }
+            saveState();
+            playDialTick(true);
+            renderActiveWheelAndMilestones();
+          });
+          catRow.appendChild(catBtn);
+        }
+
+        const itemsRow = document.createElement('div');
+        itemsRow.className = 'items-row';
+
+        for (const item of activeCat.items) {
+          const itemBtn = document.createElement('button');
+          itemBtn.type = 'button';
+          itemBtn.className = 'sub-opt-btn' + (mState.subOption === item.id ? ' active' : '');
+          itemBtn.textContent = item.label;
+          itemBtn.addEventListener('click', () => {
+            mState.subOption = item.id;
+            saveState();
+            playDialTick(true);
+            renderActiveWheelAndMilestones();
+          });
+          itemsRow.appendChild(itemBtn);
+        }
+
+        categoryPickerBox.appendChild(catRow);
+        categoryPickerBox.appendChild(itemsRow);
+      }
+
+      function renderWheelFace(mode) {
+        const totalTicks = 24;
+        let svgMarkup = '';
+
+        for (let i = 0; i < totalTicks; i++) {
+          const angleDeg = i * DEGREES_PER_STEP;
+          const isMajor = i % 4 === 0;
+          const rad = ((angleDeg - 90) * Math.PI) / 180;
+          const rOuter = 154;
+          const rInner = isMajor ? 138 : 145;
+
+          const x1 = (160 + rInner * Math.cos(rad)).toFixed(2);
+          const y1 = (160 + rInner * Math.sin(rad)).toFixed(2);
+          const x2 = (160 + rOuter * Math.cos(rad)).toFixed(2);
+          const y2 = (160 + rOuter * Math.sin(rad)).toFixed(2);
+
+          svgMarkup += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${isMajor ? 'var(--tick-major)' : 'var(--tick-minor)'}" stroke-width="${isMajor ? '2.5' : '1.4'}" stroke-linecap="round" />`;
+
+          if (isMajor) {
+            const label = mode.dialLabels[i / 4] || '';
+            const rLabel = 120;
+            const lx = (160 + rLabel * Math.cos(rad)).toFixed(2);
+            const ly = (160 + rLabel * Math.sin(rad)).toFixed(2);
+            svgMarkup += `<text x="${lx}" y="${ly}" fill="var(--text-main)" font-size="8.5" font-weight="800" text-anchor="middle" dominant-baseline="middle" transform="rotate(${angleDeg}, ${lx}, ${ly})" opacity="0.88">${label}</text>`;
+          }
+        }
+
+        wheelMarks.innerHTML = svgMarkup;
+      }
+
+      function renderInnerExactRing(mode, anchor, subOption) {
+        const milestones = mode.computeMilestones(anchor, subOption);
+        const angles = [-60, -20, 20, 60];
+        let ringSvg = '';
+
+        milestones.slice(0, 4).forEach((m, idx) => {
+          const deg = angles[idx] || 0;
+          const rad = ((deg - 90) * Math.PI) / 180;
+          const rText = 74;
+          const tx = (110 + rText * Math.cos(rad)).toFixed(2);
+          const ty = (110 + rText * Math.sin(rad)).toFixed(2);
+          ringSvg += `<text x="${tx}" y="${ty}" fill="var(--accent)" font-size="8" font-weight="800" text-anchor="middle" dominant-baseline="middle">${m.value}</text>`;
+        });
+
+        innerRingMarks.innerHTML = ringSvg;
+      }
+
+      function pulsePointer() {
+        wheelPointer.classList.remove('nudge');
+        void wheelPointer.offsetWidth;
+        wheelPointer.classList.add('nudge');
+        setTimeout(() => wheelPointer.classList.remove('nudge'), 140);
+      }
+
+      function bounceHub() {
+        wheelHubBtn.classList.remove('bouncing');
+        void wheelHubBtn.offsetWidth;
+        wheelHubBtn.classList.add('bouncing');
+        setTimeout(() => wheelHubBtn.classList.remove('bouncing'), 370);
+      }
+
+      function formatAnchorShort(mode, anchor) {
+        if (mode.inputType === 'time') {
+          return minutesToTime12(timeToMinutes(anchor));
+        }
+        return formatShortDate(parseISODate(anchor));
+      }
+
+      function formatAnchorExact(mode, anchor) {
+        if (mode.inputType === 'time') {
+          return `24h: ${anchor}`;
+        }
+        return toISODate(parseISODate(anchor));
+      }
+
+      function renderActiveWheelAndMilestones() {
+        const mode = getCurrentModeConfig();
+        const mState = getCurrentModeState();
+
+        modeTitleIcon.textContent = mode.emoji;
+        modeTitleText.textContent = mode.title;
+        modeDesc.textContent = mode.desc;
+
+        if (mode.id === 'stock_fifo') {
+          subOptionsBox.style.display = 'none';
+          subOptionsBox.innerHTML = '';
+          const lookup = findStockItem(mState.subOption);
+          if (!appState.stockCategory) appState.stockCategory = lookup.category.id;
+          renderGroupedPicker(
+            STOCK_CATEGORIES,
+            appState.stockCategory,
+            (catId) => { appState.stockCategory = catId; },
+            mState
+          );
+        } else if (mode.id === 'maintenance_renewal') {
+          subOptionsBox.style.display = 'none';
+          subOptionsBox.innerHTML = '';
+          const lookup = findRenewalItem(mState.subOption);
+          if (!appState.renewalCategory) appState.renewalCategory = lookup.category.id;
+          renderGroupedPicker(
+            RENEWAL_CATEGORIES,
+            appState.renewalCategory,
+            (catId) => { appState.renewalCategory = catId; },
+            mState
+          );
+        } else {
+          categoryPickerBox.style.display = 'none';
+          categoryPickerBox.innerHTML = '';
+
+          if (mode.subOptions && mode.subOptions.length > 0) {
+            subOptionsBox.style.display = 'inline-flex';
+            subOptionsBox.innerHTML = '';
+            for (const opt of mode.subOptions) {
+              const optBtn = document.createElement('button');
+              optBtn.type = 'button';
+              optBtn.className = 'sub-opt-btn' + (mState.subOption === opt.id ? ' active' : '');
+              optBtn.textContent = opt.label;
+              optBtn.addEventListener('click', () => {
+                mState.subOption = opt.id;
+                saveState();
+                playDialTick(true);
+                renderActiveWheelAndMilestones();
+              });
+              subOptionsBox.appendChild(optBtn);
+            }
+          } else {
+            subOptionsBox.style.display = 'none';
+            subOptionsBox.innerHTML = '';
+          }
+        }
+
+        renderWheelFace(mode);
+        renderInnerExactRing(mode, mState.anchor, mState.subOption);
+        wheelDisc.style.transform = `rotate(${mState.rotation}deg)`;
+
+        if (mode.id === 'stock_fifo') {
+          const { item } = findStockItem(mState.subOption);
+          hubEmoji.textContent = item.label.split(' ')[0] || mode.emoji;
+        } else if (mode.id === 'maintenance_renewal') {
+          const { item } = findRenewalItem(mState.subOption);
+          hubEmoji.textContent = item.label.split(' ')[0] || mode.emoji;
+        } else {
+          hubEmoji.textContent = mode.emoji;
+        }
+
+        const shortAnchor = formatAnchorShort(mode, mState.anchor);
+        const exactAnchor = formatAnchorExact(mode, mState.anchor);
+        hubReadout.textContent = shortAnchor;
+        hubExactDate.textContent = exactAnchor;
+        anchorBadge.textContent = `Anchor: ${shortAnchor} · ${exactAnchor}`;
+
+        prevStepLabel.textContent = `-${mode.stepLabel}`;
+        nextStepLabel.textContent = `+${mode.stepLabel}`;
+        resetAnchorBtn.textContent = mode.resetText;
+
+        if (mode.inputType === 'time') {
+          dateInput.style.display = 'none';
+          timeInput.style.display = 'inline-block';
+          timeInput.value = mState.anchor;
+        } else {
+          timeInput.style.display = 'none';
+          dateInput.style.display = 'inline-block';
+          dateInput.value = mState.anchor;
+        }
+
+        const milestones = mode.computeMilestones(mState.anchor, mState.subOption);
+        milestonesGrid.innerHTML = '';
+        for (const item of milestones) {
+          const card = document.createElement('div');
+          card.className = 'surface-card milestone-card';
+          card.innerHTML = `
+            <div class="milestone-top">
+              <span aria-hidden="true">${item.icon}</span>
+              <span>${item.title}</span>
+            </div>
+            <div class="milestone-value">${item.value}</div>
+            ${item.exact ? `<div class="milestone-exact">${item.exact}</div>` : ''}
+            <p class="milestone-note">${item.note}</p>
+          `;
+          milestonesGrid.appendChild(card);
+        }
+
+        tipEmoji.textContent = (mode.id === 'stock_fifo' || mode.id === 'maintenance_renewal') ? hubEmoji.textContent : mode.emoji;
+        tipText.textContent = mode.getTip(mState.subOption);
+      }
+
+      function renderAll() {
+        applyTheme(appState.theme);
+        renderSoundButton();
+        renderModeTabs();
+        renderActiveWheelAndMilestones();
+      }
+
+      function applyStepDelta(deltaSteps, accented) {
+        if (!deltaSteps) return;
+        const mode = getCurrentModeConfig();
+        const mState = getCurrentModeState();
+
+        mState.stepIndex += deltaSteps;
+        if (mode.inputType === 'time') {
+          mState.anchor = minutesToHHMM(timeToMinutes(mState.anchor) + deltaSteps * 15);
+        } else {
+          mState.anchor = addDaysISO(mState.anchor, deltaSteps);
+        }
+
+        saveState();
+        playDialTick(Boolean(accented));
+        pulsePointer();
+        renderActiveWheelAndMilestones();
+      }
+
+      let dragState = {
+        active: false,
+        pointerId: null,
+        lastAngle: 0,
+        remainderDeg: 0
+      };
+
+      function getPointerAngleDeg(clientX, clientY) {
+        const rect = wheelDisc.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+        return (Math.atan2(clientY - cy, clientX - cx) * 180) / Math.PI;
+      }
+
+      function startWheelDrag(e) {
+        if (dragState.active) return;
+        dragState.active = true;
+        dragState.pointerId = e.pointerId;
+        dragState.lastAngle = getPointerAngleDeg(e.clientX, e.clientY);
+        dragState.remainderDeg = 0;
+
+        wheelDisc.classList.remove('snapping');
+        try {
+          wheelDisc.setPointerCapture(e.pointerId);
+        } catch (_err) {}
+      }
+
+      function moveWheelDrag(e) {
+        if (!dragState.active || e.pointerId !== dragState.pointerId) return;
+
+        const currentAngle = getPointerAngleDeg(e.clientX, e.clientY);
+        let deltaDeg = currentAngle - dragState.lastAngle;
+
+        if (deltaDeg > 180) deltaDeg -= 360;
+        if (deltaDeg < -180) deltaDeg += 360;
+
+        dragState.lastAngle = currentAngle;
+
+        const mState = getCurrentModeState();
+        mState.rotation += deltaDeg;
+        wheelDisc.style.transform = `rotate(${mState.rotation}deg)`;
+
+        dragState.remainderDeg += deltaDeg;
+        if (Math.abs(dragState.remainderDeg) >= DEGREES_PER_STEP) {
+          const steps = Math.trunc(dragState.remainderDeg / DEGREES_PER_STEP);
+          dragState.remainderDeg -= steps * DEGREES_PER_STEP;
+          applyStepDelta(steps, false);
+        }
+      }
+
+      function finishWheelDrag(e) {
+        if (!dragState.active) return;
+        if (e && e.pointerId !== undefined && e.pointerId !== dragState.pointerId) return;
+
+        const releasedId = dragState.pointerId;
+        dragState.active = false;
+        dragState.pointerId = null;
+        dragState.remainderDeg = 0;
+
+        try {
+          if (releasedId !== undefined && releasedId !== null) {
+            wheelDisc.releasePointerCapture(releasedId);
+          }
+        } catch (_err) {}
+
+        const mState = getCurrentModeState();
+        mState.rotation = mState.stepIndex * DEGREES_PER_STEP;
+        wheelDisc.classList.add('snapping');
+        wheelDisc.style.transform = `rotate(${mState.rotation}deg)`;
+        saveState();
+      }
+
+      wheelDisc.addEventListener('pointerdown', startWheelDrag);
+      wheelDisc.addEventListener('pointermove', moveWheelDrag);
+      wheelDisc.addEventListener('pointerup', finishWheelDrag);
+      wheelDisc.addEventListener('pointercancel', finishWheelDrag);
+      window.addEventListener('pointerup', finishWheelDrag);
+
+      wheelDisc.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowUp') {
+          e.preventDefault();
+          const mState = getCurrentModeState();
+          mState.rotation = (mState.stepIndex + 1) * DEGREES_PER_STEP;
+          wheelDisc.classList.add('snapping');
+          applyStepDelta(1, false);
+        } else if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') {
+          e.preventDefault();
+          const mState = getCurrentModeState();
+          mState.rotation = (mState.stepIndex - 1) * DEGREES_PER_STEP;
+          wheelDisc.classList.add('snapping');
+          applyStepDelta(-1, false);
+        }
+      });
+
+      soundToggleBtn.addEventListener('click', () => {
+        appState.soundEnabled = !appState.soundEnabled;
+        saveState();
+        renderSoundButton();
+        if (appState.soundEnabled) {
+          playDialTick(true);
+        }
+      });
+
+      wheelHubBtn.addEventListener('click', () => {
+        const mState = getCurrentModeState();
+        mState.rotation = (mState.stepIndex + 1) * DEGREES_PER_STEP;
+        wheelDisc.classList.add('snapping');
+        bounceHub();
+        applyStepDelta(1, true);
+      });
+
+      prevStepBtn.addEventListener('click', () => {
+        const mState = getCurrentModeState();
+        mState.rotation = (mState.stepIndex - 1) * DEGREES_PER_STEP;
+        wheelDisc.classList.add('snapping');
+        applyStepDelta(-1, false);
+      });
+
+      nextStepBtn.addEventListener('click', () => {
+        const mState = getCurrentModeState();
+        mState.rotation = (mState.stepIndex + 1) * DEGREES_PER_STEP;
+        wheelDisc.classList.add('snapping');
+        applyStepDelta(1, false);
+      });
+
+      dateInput.addEventListener('change', (e) => {
+        if (!e.target.value) return;
+        const mState = getCurrentModeState();
+        const prevDate = parseISODate(mState.anchor);
+        const nextDate = parseISODate(e.target.value);
+        const diffDays = Math.round((nextDate - prevDate) / 86400000);
+
+        mState.anchor = e.target.value;
+        mState.stepIndex += diffDays;
+        mState.rotation = mState.stepIndex * DEGREES_PER_STEP;
+        wheelDisc.classList.add('snapping');
+        saveState();
+        playDialTick(true);
+        pulsePointer();
+        renderActiveWheelAndMilestones();
+      });
+
+      timeInput.addEventListener('change', (e) => {
+        if (!e.target.value) return;
+        const mState = getCurrentModeState();
+        const prevMins = timeToMinutes(mState.anchor);
+        const nextMins = timeToMinutes(e.target.value);
+        const diffSteps = Math.round((nextMins - prevMins) / 15);
+
+        mState.anchor = e.target.value;
+        mState.stepIndex += diffSteps;
+        mState.rotation = mState.stepIndex * DEGREES_PER_STEP;
+        wheelDisc.classList.add('snapping');
+        saveState();
+        playDialTick(true);
+        pulsePointer();
+        renderActiveWheelAndMilestones();
+      });
+
+      resetAnchorBtn.addEventListener('click', () => {
+        const mode = getCurrentModeConfig();
+        const mState = getCurrentModeState();
+        const freshAnchor = mode.getDefaultAnchor();
+
+        mState.anchor = freshAnchor;
+        mState.stepIndex = 0;
+        mState.rotation = 0;
+        wheelDisc.classList.add('snapping');
+        saveState();
+        playDialTick(true);
+        pulsePointer();
+        bounceHub();
+        renderActiveWheelAndMilestones();
+      });
+
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
