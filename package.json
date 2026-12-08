@@ -1,0 +1,16 @@
+{
+  "name": "prowheel-pacing",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Double-wheel pacing, buffers & workflow checkpoints",
+  "main": "server.js",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js",
+    "build": "node --check server.js && node --check wheels-index.js",
+    "lint": "node --check server.js && node --check wheels-index.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}
