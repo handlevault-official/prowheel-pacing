@@ -1,5 +1,7 @@
 # ProWheels (`prowheel-pacing`)
 
+![ProWheels (`prowheel-pacing`)](./assets/prowheels-banner.svg)
+
 **Live Demo:** [handlevault-official.github.io/prowheel-pacing](https://handlevault-official.github.io/prowheel-pacing/)
 
 A local-first double-wheel pacing, buffer, and workflow checkpoint tool designed for professionals. Instead of random spinners, each wheel maps practical checkpoints, buffers, and lead times from a chosen anchor date or time.
